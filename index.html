@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zirvə FC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="icon" type="image/png" href="img/zirvelogo.png" />
+  <link rel="shortcut icon" href="img/zirvelogo.png" />
+  <link rel="apple-touch-icon" href="img/zirvelogo.png" />
+</head>
+<body>
+  <div class="bg-blur bg-blur-1"></div>
+  <div class="bg-blur bg-blur-2"></div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <img src="img/zirvelogo.png" alt="Zirvə FC Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-title">Zirvə FC</span>
+          <span class="brand-subtitle" data-i18n="brandSubtitle">Azərbaycan futbol klubu</span>
+        </div>
+      </a>
+
+      <nav class="main-nav">
+        <a href="#home" data-i18n="navHome">Home</a>
+        <a href="#squad" data-i18n="navSquad">Squad</a>
+        <a href="#table" data-i18n="navTable">Table</a>
+      </nav>
+
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="az" title="Azərbaycan">🇦🇿</button>
+        <button class="lang-btn" data-lang="ru" title="Русский">🇷🇺</button>
+        <button class="lang-btn" data-lang="en" title="English">🇬🇧</button>
+      </div>
+
+      <button class="burger" id="burgerBtn" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#home" data-i18n="navHome">Home</a>
+      <a href="#squad" data-i18n="navSquad">Squad</a>
+      <a href="#table" data-i18n="navTable">Table</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <p class="eyebrow" data-i18n="heroEyebrow">Official club page</p>
+          <h1 data-i18n="heroTitle">Zirvə FC — energy, discipline and ambition</h1>
+          <p class="hero-text" data-i18n="heroText">
+            Modern club page with news, table, match preview and squad showcase.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#news" class="btn btn-primary" data-i18n="btnNews">News</a>
+            <a href="#squad" class="btn btn-secondary" data-i18n="btnSquad">Squad</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-card">
+              <span class="stat-value">2024</span>
+              <span class="stat-label" data-i18n="statFounded">Founded</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value">ZFC</span>
+              <span class="stat-label" data-i18n="statCode">Club code</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value">#1</span>
+              <span class="stat-label" data-i18n="statGoal">Big goal</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal delay-1">
+          <div class="hero-logo-wrap floating">
+            <img src="img/zirvelogo.png" alt="Zirvə FC" class="hero-logo" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="news">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker" data-i18n="newsKicker">Latest updates</p>
+            <h2 data-i18n="newsTitle">News</h2>
+          </div>
+          <p class="section-desc" data-i18n="newsDesc">
+            News cards are rendered through JavaScript. Click on a card to open the full article.
+          </p>
+        </div>
+
+        <div class="news-row reveal delay-1" id="newsList"></div>
+      </div>
+    </section>
+
+    <section class="section" id="table">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker" data-i18n="tableKicker">League position</p>
+            <h2 data-i18n="tableTitle">Table</h2>
+          </div>
+          <p class="section-desc" data-i18n="tableDesc">
+            Teams are sorted automatically by points.
+          </p>
+        </div>
+
+        <div class="table-card reveal delay-1">
+          <div class="table-head">
+            <span>#</span>
+            <span data-i18n="tableClub">Club</span>
+            <span data-i18n="tablePoints">Points</span>
+          </div>
+          <div class="table-body" id="standingsTable"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="match">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker" data-i18n="matchKicker">Match center</p>
+            <h2 data-i18n="matchTitle">Next match</h2>
+          </div>
+        </div>
+
+        <div class="match-card reveal delay-1" id="nextMatch"></div>
+      </div>
+    </section>
+
+    <section class="section" id="squad">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker" data-i18n="squadKicker">Team</p>
+            <h2 data-i18n="squadTitle">Squad</h2>
+          </div>
+          <p class="section-desc" data-i18n="squadDesc">
+            Player cards are added through JavaScript. Hover to see more info.
+          </p>
+        </div>
+
+        <div class="squad-scroller reveal delay-1" id="squadList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+        <div class="footer-classic reveal">
+        <div class="footer-top">
+            <div class="footer-brand">
+            <img src="img/zirvelogo.png" alt="Zirvə FC Logo" class="footer-club-logo" />
+            <div>
+                <h3>Zirvə FC</h3>
+                <p data-i18n="footerAboutText">
+                Zirvə FC is a modern football project with ambition, identity and a drive to grow every season.
+                </p>
+            </div>
+            </div>
+
+            <div class="footer-sponsor">
+            <img src="img/verixlogovaf.png" alt="Sponsor Logo" class="footer-sponsor-logo" />
+            <div>
+                <strong data-i18n="footerSponsorName">VERIX</strong>
+                <p data-i18n="footerSponsorText">VERIX Studio -- Your Dream. Your Site</p>
+            </div>
+            </div>
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-bottom">
+            <div class="footer-copy">
+            <p>© <span id="currentYear"></span> Zirvə FC. All rights reserved.</p>
+            </div>
+
+            <div class="footer-madeby">
+            <img src="img/VerixLogo.PNG" alt="VERIX Logo" class="footer-verix-logo" />
+            <div>
+                <strong>Made by VERIX</strong>
+                <small>Founded by Umid Qurbanli</small>
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    </footer>
+
+  <div class="news-modal" id="newsModal">
+    <div class="news-modal-backdrop" id="newsModalBackdrop"></div>
+
+    <div class="news-modal-card">
+      <button class="news-modal-close" id="newsModalClose" aria-label="Close">×</button>
+      <img src="" alt="" class="news-modal-image" id="modalImage" />
+      <div class="news-modal-content">
+        <span class="news-modal-date" id="modalDate"></span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalText"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
